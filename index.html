@@ -382,6 +382,7 @@ svg{max-width:100%;height:auto}
 .est-summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .est-summary-col{flex:1;min-width:80px;padding:8px;background:var(--surface2);border-radius:6px;border:1px solid var(--border);text-align:center}
 .est-summary-col .est-label{font-size:9px;font-weight:700;color:var(--accent);margin-bottom:4px;font-family:'IBM Plex Mono',monospace}
+.est-summary-col.overridden{border:2px solid var(--accent);box-shadow:0 0 0 1px rgba(37,99,235,0.15)}
 </style>
 </head>
 <body>
@@ -389,7 +390,7 @@ svg{max-width:100%;height:auto}
 <div class="topbar">
   <div class="brand">
     <img class="brand-logo" src="logoQUADAS.png" alt="QUADAS">
-    <span class="brand-name">QUADAS</span><span class="brand-ver" id="appVer">v6.4</span>
+    <span class="brand-name">QUADAS</span><span class="brand-ver" id="appVer">v8.0</span>
     <button class="project-badge" id="projectBadge" onclick="openProjectModal(false)" title="Workspace settings"><span id="projectNameLabel">No workspace</span></button>
   </div>
   <div class="topbar-right">
@@ -459,15 +460,15 @@ svg{max-width:100%;height:auto}
         <div class="page-header"><h2>QUADAS Guide &amp; Workflow</h2><p>Tool for assessing the methodological quality of diagnostic test accuracy studies</p></div>
         <div class="guide-section"><h3>Reviews</h3><p>A workspace can hold several reviews. Each review is an independent set of articles assessed with one framework: QUADAS-2, QUADAS-3 or a custom one. Its domains and questions are edited independently, and templates, imports and exports apply to the active review.</p></div>
         <div class="guide-section"><h3>QUADAS-2</h3><p>Four domains: Patient Selection, Index Test, Reference Standard, and Flow and Timing (with its four official signaling questions, including "Did patients receive the same reference standard?"). The first three also have an applicability judgment. Signaling questions are answered Yes, No or Unclear.</p></div>
-        <div class="guide-section"><h3>QUADAS-3</h3><p>Four domains: Participants, Index Test, Target Condition and Analysis. Applicability concerns relate to the systematic review synthesis question and apply to the first three domains. Signaling questions are answered Y (yes), PY (probably yes), N (no), PN (probably no), NI (no information) or II (insufficient information). Each domain has description boxes for the information to record, and each study also has an overall rationale.</p><p><strong>Multiple estimates.</strong> QUADAS-3 evaluates at the level of individual estimates (pairs of sensitivity and specificity), not at the study level. A study can report one or more estimates (e.g. different thresholds, index tests, or reference standards). The official template provides 3 estimate columns by default. Set the number of estimates per study in the evaluation panel; each domain shows tabs to switch between estimates. Risk of bias and applicability are judged per estimate; the combined value (worst across estimates) is shown in the domain header and used for the overall judgment and bar charts. The traffic light plot and summary table show per-estimate columns.</p></div>
-        <div class="guide-section"><h3>Custom</h3><p>A blank framework that you define yourself in the Domains &amp; Signaling Questions tab. Choose the default answers (Yes / No / Unclear, or Y / PY / N / PN / NI / II) or write your own answer options and mark each one as green (low risk), red (high risk) or yellow (unclear). Each domain has a free-text description box. You can also enable an <strong>overall rationale</strong>: a Rationale box at the end of each article, a rationale column in the CSV and a Rationale column in the traffic light plot, which can be hidden before exporting with the "Show rationale" box.</p></div>
+        <div class="guide-section"><h3>QUADAS-3</h3><p>Four domains: Participants, Index Test, Target Condition and Analysis. Applicability concerns relate to the systematic review synthesis question and apply to the first three domains. Signaling questions are answered Y (yes), PY (probably yes), N (no), PN (probably no), NI (no information) or II (insufficient information). Each domain has description boxes for the information to record, and each study also has an overall rationale.</p><p><strong>Multiple estimates.</strong> QUADAS-3 evaluates at the level of individual estimates (pairs of sensitivity and specificity), not at the study level. A study can report one or more estimates (e.g. different thresholds, index tests, or reference standards). Each estimate is an independent pair of sensitivity/specificity. Set the number of estimates per study in the evaluation panel; each domain shows tabs to switch between estimates. Risk of bias and applicability are judged per estimate; the combined value (worst across estimates) is shown in the domain header. Manual overrides can be applied independently per estimate. The traffic light plot and summary table show the combined (worst) result per domain, with the number of estimates in a separate column.</p></div>
+        <div class="guide-section"><h3>Custom</h3><p>A blank framework that you define yourself in the Domains &amp; Signaling Questions tab. Choose the default answers (Yes / No / Unclear, or Y / PY / N / PN / NI / II) or write your own answer options and mark each one as green (low risk), red (high risk) or yellow (unclear). Each domain has a free-text description box. You can also enable an <strong>overall rationale</strong>: a Rationale box at the end of each article, a rationale column in the CSV and a Rationale column in the traffic light plot, which can be hidden before exporting with the "Show rationale" box.</p><p><strong>Multiple estimates.</strong> Custom reviews also support multiple estimates. If only 1 estimate is set, no "E1" label appears; with 2 or more, each estimate is shown as E1, E2, ..., En (as in QUADAS-3). Set the number of estimates per study in the evaluation panel.</p></div>
         <div class="guide-section"><h3>How risk of bias is calculated</h3>
           <table class="guide-table"><thead><tr><th>Judgment</th><th>Rule (worst answer wins)</th></tr></thead><tbody>
           <tr><td><span class="chip low">Low</span></td><td>All questions answered Yes (QUADAS-3: Y or PY).</td></tr>
           <tr><td><span class="chip high">High</span></td><td>At least one question answered No (QUADAS-3: N or PN).</td></tr>
           <tr><td><span class="chip unclear">Unclear / II</span></td><td>No "No" answers, but at least one Unclear (QUADAS-3: NI or II).</td></tr></tbody></table>
           <p style="margin-top:10px">Overall judgment: all Low gives Low; any High gives High; otherwise Unclear.</p>
-          <p><strong>Manual override.</strong> In any framework the reviewer can tick <em>Manual override of Risk of bias</em> in a domain and choose Low, High or Unclear (II in QUADAS-3) by hand. The domain indicator changes from <span class="auto-tag" style="margin:0">AUTO</span> to <span class="auto-tag manual" style="margin:0">MANUAL</span>, the line under the box changes from "Automatic judgement from the signaling questions" to "Manual judgement from the reviewer" (the automatic value stays in brackets for reference), and the overall judgment uses the manual value. To keep the assessment auditable, every override must be justified in the domain's justification box (a warning is shown while it is empty), and it is recorded in the exports: <code>d_N_rob</code> and <code>d_N_rob_override</code> in the CSV, "(manual)" in Excel and an asterisk in the summary table. Untick the box to return to the automatic judgment.</p></div>
+          <p><strong>Manual override.</strong> In any framework the reviewer can tick <em>Manual override of Risk of bias</em> in a domain (or per estimate in QUADAS-3 / Custom with multiple estimates) and choose Low, High or Unclear (II in QUADAS-3) by hand. The indicator changes from <span class="auto-tag" style="margin:0">AUTO</span> to <span class="auto-tag manual" style="margin:0">MANUAL</span>, and the automatic value stays in brackets for reference. When a study has multiple estimates, each estimate can be overridden independently; the combined value is the worst of all effective per-estimate values. The overall risk of bias and overall applicability can also be overridden manually. To keep the assessment auditable, every override must be justified in the domain's justification box (a warning is shown while it is empty), and it is recorded in the exports: <code>d_N_rob_eX_override</code> per estimate, <code>overall_rob_override</code> and <code>overall_app_override</code> in the CSV, "(manual)" in Excel and an asterisk in the summary table and traffic light plot. Untick the box to return to the automatic judgment.</p></div>
         <div class="guide-section"><h3>Workflow</h3><p>1. Name the workspace. 2. Create a review (+ New Review). 3. Optionally edit its questions. 4. Add articles or import a CSV. 5. Answer the signaling questions. 6. Check the Charts tab. 7. Export CSV, Excel, SVG or PNG.</p></div>
         <div class="guide-section" id="csvGuide"></div>
         <div class="guide-section"><h3>References</h3><p>Whiting PF, et al. QUADAS-2. Ann Intern Med. 2011;155(8):529-536. doi:10.7326/0003-4819-155-8-201110180-00009</p><p>Whiting PF, et al. QUADAS-3. Ann Intern Med. 2026;179(4):548-555. doi:10.7326/ANNALS-25-02104</p></div>
@@ -527,7 +528,7 @@ svg{max-width:100%;height:auto}
 // ═══════════════════════════════════════════
 // ESTADO GLOBAL DE LA APLICACIÓN
 // ═══════════════════════════════════════════
-const APP_VERSION = 'v7.0';
+const APP_VERSION = 'v8.0';
 let project = { name:'', createdDate:'' };
 let groups = [];
 let activeGroupId = null;
@@ -734,7 +735,7 @@ function editScale(i,f,v){ const sc=custScale(); v=v.trim(); if(f==='l'&&!v){ re
 function worst(v,n){ v=v.filter(Boolean); return v.includes('high')?'high':v.includes('unclear')?'unclear':(v.length&&v.length===n?'low':null); }
 // --- Estimate helpers (QUADAS-3 multi-estimate) ---
 const activeEstimate = {}; // UI state: {domainId: activeEstIndex}
-function estN(s){ return (isQ3()&&s&&s.estimateCount>1)?s.estimateCount:1; }
+function estN(s){ return ((isQ3()||fw()==='Custom')&&s&&s.estimateCount>1)?s.estimateCount:1; }
 function eK(base,ei,n){ return n>1?base+'@'+ei:base; }
 function setEstimateCount(val){
   const s=studies.find(x=>x.id===activeId); if(!s) return;
@@ -749,26 +750,52 @@ function computeRoB(domainId, answers, ei, n){
   const d=getDomain(domainId); if(!d||!d.questions.length) return null;
   const sc=getScale(); return worst(d.questions.map(q=>{ const k=eK(q.id,ei||0,n||1); const o=sc.find(x=>x.k===answers[k]); return o?o.c:null; }), d.questions.length);
 }
-// Manual override of risk of bias: s.override[domainId] exists while the override is on ('low'|'high'|'unclear', or '' if not chosen yet)
-function isOv(s,did){ return !!(s&&s.override&&Object.prototype.hasOwnProperty.call(s.override,did)); }
-function effRoB(s,did,ei,n){ return isOv(s,did) ? (s.override[did]||null) : computeRoB(did, s.answers||{}, ei, n); }
+// Manual override of risk of bias
+// Per-estimate override: s.override[eK(domainId,ei,n)] for multi-estimate, s.override[domainId] for single-estimate
+// Overall override: s.override['__orob'] for overall ROB, s.override['__oapp'] for overall applicability
+function isOv(s,key){ return !!(s&&s.override&&Object.prototype.hasOwnProperty.call(s.override,key)); }
+function ovKey(did,ei,n){ return (n&&n>1)?eK(did,ei,n):did; }
+function effRoB(s,did,ei,n){
+  const key=ovKey(did,ei,n);
+  if(isOv(s,key)) return s.override[key]||null;
+  // Backward compat: domain-level override in old multi-estimate data
+  if(n&&n>1&&isOv(s,did)) return s.override[did]||null;
+  return computeRoB(did, s.answers||{}, ei, n);
+}
 function recalcRoB(s){ s.rob=s.rob||{}; s.app=s.app||{}; const n=estN(s); DOMAINS.forEach(d=>{
   if(n>1){
-    for(let ei=0;ei<n;ei++){ const rk=eK(d.id,ei,n); s.rob[rk]=computeRoB(d.id,s.answers,ei,n); }
-    s.rob[d.id]=isOv(s,d.id)?(s.override[d.id]||null):worst(Array.from({length:n},(_,ei)=>s.rob[eK(d.id,ei,n)]),n);
+    for(let ei=0;ei<n;ei++){ const rk=eK(d.id,ei,n); s.rob[rk]=effRoB(s,d.id,ei,n); }
+    s.rob[d.id]=worst(Array.from({length:n},(_,ei)=>s.rob[eK(d.id,ei,n)]),n);
     // Combined applicability (worst across estimates)
     if(d.hasApplicability){ s.app[d.id]=worst(Array.from({length:n},(_,ei)=>s.app[eK(d.id,ei,n)]||null).filter(Boolean),n); }
   } else { s.rob[d.id]=effRoB(s,d.id); }
 }); }
-function toggleOverride(did,on){
+function toggleOverride(did,on,ei){
   const s=studies.find(x=>x.id===activeId); if(!s) return;
   s.override=s.override||{};
-  if(on) s.override[did]=computeRoB(did,s.answers)||''; else delete s.override[did];
+  const n=estN(s), key=ovKey(did,ei!==undefined?ei:0,n);
+  if(on) s.override[key]=computeRoB(did,s.answers,ei,n)||''; else delete s.override[key];
   render();
 }
-function setOverride(did,v){
-  const s=studies.find(x=>x.id===activeId); if(!s||!isOv(s,did)) return;
-  s.override[did]=s.override[did]===v?'':v;
+function setOverride(did,v,ei){
+  const s=studies.find(x=>x.id===activeId); if(!s) return;
+  const n=estN(s), key=ovKey(did,ei!==undefined?ei:0,n);
+  if(!isOv(s,key)) return;
+  s.override[key]=s.override[key]===v?'':v;
+  render();
+}
+function toggleOverallOverride(type,on){
+  const s=studies.find(x=>x.id===activeId); if(!s) return;
+  s.override=s.override||{};
+  const key=type==='app'?'__oapp':'__orob';
+  if(on) s.override[key]=overallAuto(s,type)||''; else delete s.override[key];
+  render();
+}
+function setOverallOverride(type,v){
+  const s=studies.find(x=>x.id===activeId); if(!s) return;
+  const key=type==='app'?'__oapp':'__orob';
+  if(!isOv(s,key)) return;
+  s.override[key]=s.override[key]===v?'':v;
   render();
 }
 function fw(){ const g=currentGroup(); return g?g.framework:'Custom'; }
@@ -780,7 +807,14 @@ function dispName(s){ return s.authors||s.title||'Untitled'; }
 function studyLabel(s){ const r=s.ref?(/^\[/.test(s.ref)?s.ref:'['+s.ref+']'):''; return [dispName(s),r,s.year].filter(Boolean).join(' '); }
 function qCode(q){ for(let i=0;i<DOMAINS.length;i++){const j=DOMAINS[i].questions.findIndex(x=>x.id===q.id); if(j>=0) return 'd_'+(i+1)+'_q'+(j+1);} return q.id; }
 function overallEst(s,type,ei,n){ const ds=type==='app'?DOMAINS.filter(d=>d.hasApplicability):DOMAINS; const src=type==='app'?s.app:s.rob; return worst(ds.map(d=>src[eK(d.id,ei,n)]),ds.length); }
-function overall(s,type){ const n=estN(s); if(n>1){ return worst(Array.from({length:n},(_,ei)=>overallEst(s,type,ei,n)),n); } const ds=type==='app'?DOMAINS.filter(d=>d.hasApplicability):DOMAINS; const src=type==='app'?s.app:s.rob; return worst(ds.map(d=>src[d.id]),ds.length); }
+function overall(s,type){
+  const ovK=type==='app'?'__oapp':'__orob';
+  if(isOv(s,ovK)) return s.override[ovK]||null;
+  const n=estN(s); if(n>1){ return worst(Array.from({length:n},(_,ei)=>overallEst(s,type,ei,n)),n); } const ds=type==='app'?DOMAINS.filter(d=>d.hasApplicability):DOMAINS; const src=type==='app'?s.app:s.rob; return worst(ds.map(d=>src[d.id]),ds.length);
+}
+function overallAuto(s,type){
+  const n=estN(s); if(n>1){ return worst(Array.from({length:n},(_,ei)=>overallEst(s,type,ei,n)),n); } const ds=type==='app'?DOMAINS.filter(d=>d.hasApplicability):DOMAINS; const src=type==='app'?s.app:s.rob; return worst(ds.map(d=>src[d.id]),ds.length);
+}
 const TL={low:'#16a34a',high:'#dc2626',unclear:'#f5c518',na:'#dfe3e8'};
 function tw(t,f){ const c=tw.c||(tw.c=document.createElement('canvas').getContext('2d')); c.font=f; return c.measureText(t).width; }
 function fit(t,f,max){ if(tw(t,f)<=max) return t; while(t.length>1&&tw(t+'…',f)>max) t=t.slice(0,-1); return t+'…'; }
@@ -899,12 +933,12 @@ function renderEval(){
   const opts = getScale().map(o=>[o.k,o.l,o.c]);
   const cls = {low:'sel-yes',high:'sel-no',unclear:'sel-unclear'};
   grid.innerHTML = '';
-  // Estimate count control (Q3 only)
-  if(q3){
+  // Estimate count control (Q3 and Custom)
+  if(q3||fw()==='Custom'){
     const estBar = document.createElement('div'); estBar.className='est-bar'; estBar.style.gridColumn='1/-1';
     estBar.innerHTML = `<label class="form-label" style="margin:0">Number of estimates</label>
       <input type="number" min="1" max="10" value="${n}" onchange="setEstimateCount(this.value)" style="width:60px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:'IBM Plex Mono',monospace;text-align:center;background:var(--surface2);color:var(--text)">
-      <span style="font-size:11px;color:var(--text-muted)">Each estimate is an independent pair of sensitivity/specificity. The official QUADAS-3 template allows up to 3 by default.</span>`;
+      <span style="font-size:11px;color:var(--text-muted)">Each estimate is an independent pair of sensitivity/specificity.</span>`;
     grid.appendChild(estBar);
   }
   DOMAINS.forEach((domain, di) => {
@@ -921,11 +955,16 @@ function renderEval(){
       const ak=eK(q.id,curEst,n), av=study.answers[ak]||null;
       qHtml += `<div class="q-row"><span class="q-num">${qi+1}.</span><span class="q-text">${escapeHtml(q.text)}</span><div class="ans-group">${opts.map(([k,l,c])=>`<button class="ans-btn ${av===k?cls[c]:''}" onclick="setAnswer('${q.id}','${k}','${domain.id}',${curEst})">${l}</button>`).join('')}</div></div>`;
     });
+    // Per-estimate override state
+    const curEstKey=ovKey(domain.id,curEst,n);
+    const curEstOvOn=isOv(study,curEstKey)||(n>1&&isOv(study,domain.id));
+    const curEstRobVal=n>1?(study.rob[eK(domain.id,curEst,n)]||null):robVal;
+    const curEstAutoVal=computeRoB(domain.id,study.answers,curEst,n);
     // Per-estimate RoB summary
     let robSummaryHtml = '';
     if(n>1){ robSummaryHtml = `<div class="est-summary">${Array.from({length:n},(_,ei)=>{
-      const rk=eK(domain.id,ei,n), rv=study.rob[rk]||null;
-      return `<div class="est-summary-col"><div class="est-label">Est. ${ei+1}</div><span class="rob-result ${rv||'na'}">${rv?jl(rv):'Pending'}</span></div>`;
+      const rk=eK(domain.id,ei,n), rv=study.rob[rk]||null, eOv=isOv(study,ovKey(domain.id,ei,n));
+      return `<div class="est-summary-col${eOv?' overridden':''}"><div class="est-label">Est. ${ei+1}</div><span class="rob-result ${rv||'na'}">${rv?jl(rv):'Pending'}</span>${eOv?'<span class="auto-tag manual" style="font-size:7px;margin-top:3px">MANUAL</span>':''}</div>`;
     }).join('')}</div>`; }
     // Applicability for the current estimate
     const curAppKey=eK(domain.id,curEst,n), curAppVal=domain.hasApplicability?(study.app[curAppKey]||null):null;
@@ -940,38 +979,54 @@ function renderEval(){
     const gi=k=>escapeHtml((study.info||{})[k]||'');
     const prm = fw()==='Custom' ? `<div class="sec-label">Description box</div><textarea class="notes-area" style="min-height:110px" placeholder="Enter any information about this domain (optional)..." oninput="setInfo('${domain.id}_free',this.value)">${gi(domain.id+'_free')}</textarea>`
       : (domain.prompts&&domain.prompts.length) ? `<div class="sec-label">Information to record</div>${domain.note?`<p class="ans-legend" style="margin:0 0 8px">${escapeHtml(domain.note)}</p>`:''}`+domain.prompts.map((p,i)=>`<div class="info-prompt"><label class="info-lbl">${escapeHtml(p)}</label><textarea class="notes-area info-ta" placeholder="Enter information (optional)" oninput="setInfo('${domain.id}_p${i}',this.value)">${gi(domain.id+'_p'+i)}</textarea></div>`).join('') : '';
-    const ovOn = isOv(study, domain.id), autoVal = n>1 ? worst(Array.from({length:n},(_,ei)=>study.rob[eK(domain.id,ei,n)]),n) : computeRoB(domain.id, study.answers), noteTxt = study.notes[domain.id]||'';
+    // Check if ANY estimate has override for this domain (for header badge)
+    const anyOvOn = n>1 ? Array.from({length:n},(_,ei)=>isOv(study,ovKey(domain.id,ei,n))).some(Boolean) : isOv(study,domain.id);
+    const noteTxt = study.notes[domain.id]||'';
     const notesHtml = `<div class="sec-label" style="margin-top:12px">${q3?'Justification for the risk of bias judgment':'Notes / Justification'}</div>
-        <textarea class="notes-area" placeholder="${ovOn?'Required for the manual override: document the empirical basis for this judgment...':'Describe the evidence found and the rationale for the judgment...'}" oninput="setNote('${domain.id}',this.value)">${escapeHtml(noteTxt)}</textarea>
-        ${ovOn?`<div class="ov-warn" id="ovwarn-${domain.id}" style="${noteTxt.trim()?'display:none':''}">Manual override: document the empirical basis for this judgment in the box above. It is exported with the article.</div>`:''}`;
+        <textarea class="notes-area" placeholder="${curEstOvOn?'Required for the manual override: document the empirical basis for this judgment...':'Describe the evidence found and the rationale for the judgment...'}" oninput="setNote('${domain.id}',this.value)">${escapeHtml(noteTxt)}</textarea>
+        ${curEstOvOn?`<div class="ov-warn" id="ovwarn-${domain.id}" style="${noteTxt.trim()?'display:none':''}">Manual override: document the empirical basis for this judgment in the box above. It is exported with the article.</div>`:''}`;
     const appBlock = q3 ? (domain.hasApplicability ? `<div class="app-head">Concerns regarding applicability to the systematic review synthesis question</div>${n>1?`<div style="font-size:10px;color:var(--accent);margin-bottom:4px;font-weight:700">Showing Est. ${curEst+1} — use the tabs above to switch</div>`:``}${appHtml}${appEstSummaryHtml}<div class="info-lbl" style="margin-top:12px">${escapeHtml(domain.appPrompt||'')}</div><textarea class="notes-area" placeholder="Rationale for judgement (optional)" oninput="setInfo('${domain.id}_app',this.value)">${gi(domain.id+'_app')}</textarea>` : '') : appHtml;
     card.innerHTML = `
       <div class="dc-header" onclick="toggleDomain('${domain.id}')"><div class="dc-title-row"><div class="dc-num">${di+1}</div><div class="dc-name">${escapeHtml(domain.name)}</div></div>
-        <div style="display:flex;align-items:center;gap:6px">${ovOn?'<span class="auto-tag manual" title="Risk of bias set manually">MANUAL</span>':''}<span class="dc-badge ${robVal?'badge-'+robVal:'badge-na'}">${robVal?jl(robVal):'-'}</span><span class="dc-chevron${collapsedDomains.has(domain.id)?'':' open'}" id="chev-${domain.id}">▶</span></div></div>
+        <div style="display:flex;align-items:center;gap:6px">${anyOvOn?'<span class="auto-tag manual" title="Risk of bias set manually">MANUAL</span>':''}<span class="dc-badge ${robVal?'badge-'+robVal:'badge-na'}">${robVal?jl(robVal):'-'}</span><span class="dc-chevron${collapsedDomains.has(domain.id)?'':' open'}" id="chev-${domain.id}">▶</span></div></div>
       <div class="dc-body${collapsedDomains.has(domain.id)?' collapsed':''}" id="dbody-${domain.id}">
         ${prm}${estTabsHtml}<div class="sec-label">Signaling questions${n>1?' — Est. '+(curEst+1):''}</div>${qHtml}
         ${q3?`<div class="ans-legend">Y = yes; PY = probably yes; N = no; PN = probably no; NI = no information; II = insufficient information</div>`:''}
         <div class="divider"></div>
-        <div class="rob-row"><span class="rob-lbl">${escapeHtml(domain.riskLabel||'Risk of bias')}${n>1?' (combined)':''}<span class="auto-tag${ovOn?' manual':''}" title="${ovOn?'Set manually by the reviewer':'Calculated automatically from the signaling questions'}">${ovOn?'MANUAL':'AUTO'}</span></span>
-          ${ovOn ? `<div class="rob-opts">${['low','high','unclear'].map(v=>`<button class="rob-btn ${robVal===v?'sel-'+v:''}" onclick="setOverride('${domain.id}','${v}')">${jl(v)}</button>`).join('')}</div>` : `<span class="rob-result ${robVal||'na'}">${robVal?jl(robVal):'Pending'}</span>`}</div>
+        <div class="rob-row"><span class="rob-lbl">${escapeHtml(domain.riskLabel||'Risk of bias')}${n>1?' — Est. '+(curEst+1):''}<span class="auto-tag${curEstOvOn?' manual':''}" title="${curEstOvOn?'Set manually by the reviewer':'Calculated automatically from the signaling questions'}">${curEstOvOn?'MANUAL':'AUTO'}</span></span>
+          ${curEstOvOn ? `<div class="rob-opts">${['low','high','unclear'].map(v=>`<button class="rob-btn ${curEstRobVal===v?'sel-'+v:''}" onclick="setOverride('${domain.id}','${v}',${curEst})">${jl(v)}</button>`).join('')}</div>` : `<span class="rob-result ${curEstRobVal||'na'}">${curEstRobVal?jl(curEstRobVal):'Pending'}</span>`}</div>
         ${robSummaryHtml}
-        <label class="ov-toggle"><input type="checkbox" ${ovOn?'checked':''} onchange="toggleOverride('${domain.id}',this.checked)"> Manual override of Risk of bias</label>
-        <div class="ov-auto">${ovOn
-          ? `Manual judgement from the reviewer: <strong>${robVal?jl(robVal):'Pending'}</strong> (automatic: ${autoVal?jl(autoVal):'Pending'})`
-          : `Automatic judgement from the signaling questions: <strong>${autoVal?jl(autoVal):'Pending'}</strong>`}</div>
+        <label class="ov-toggle"><input type="checkbox" ${curEstOvOn?'checked':''} onchange="toggleOverride('${domain.id}',this.checked,${curEst})"> Manual override of Risk of bias${n>1?' (Est. '+(curEst+1)+')':''}</label>
+        <div class="ov-auto">${curEstOvOn
+          ? `Manual judgement from the reviewer: <strong>${curEstRobVal?jl(curEstRobVal):'Pending'}</strong> (automatic: ${curEstAutoVal?jl(curEstAutoVal):'Pending'})`
+          : `Automatic judgement from the signaling questions: <strong>${curEstAutoVal?jl(curEstAutoVal):'Pending'}</strong>`}</div>
         ${q3 ? notesHtml+appBlock : appBlock+notesHtml}
       </div>`;
     grid.appendChild(card);
   });
   const oR=overall(study,'rob'), oA=overall(study,'app');
+  const oRauto=overallAuto(study,'rob'), oAauto=overallAuto(study,'app');
+  const oRov=isOv(study,'__orob'), oAov=isOv(study,'__oapp');
   const ov=document.createElement('div'); ov.className='domain-card'; ov.style.gridColumn='1/-1';
   let overallEstHtml = '';
   if(n>1){ overallEstHtml = `<div class="sec-label" style="margin-top:8px">Per-estimate overall</div><div class="est-summary">${Array.from({length:n},(_,ei)=>{
     const rr=overallEst(study,'rob',ei,n), aa=overallEst(study,'app',ei,n);
     return `<div class="est-summary-col"><div class="est-label">Est. ${ei+1}</div><span class="rob-result ${rr||'na'}" style="display:block;margin-bottom:4px">${rr?jl(rr):'—'}</span><div style="font-size:9px;color:var(--text-muted)">App: <span class="rob-result ${aa||'na'}" style="padding:2px 6px;font-size:9px">${aa?jl(aa):'—'}</span></div></div>`;
   }).join('')}</div>`; }
-  ov.innerHTML=`<div class="dc-body"><div class="rob-row"><span class="rob-lbl">Overall risk of bias${n>1?' (combined)':''}</span><span class="rob-result ${oR||'na'}">${oR?jl(oR):'Pending'}</span></div>
-    <div class="rob-row"><span class="rob-lbl">Overall applicability concerns${n>1?' (combined)':''}</span><span class="rob-result ${oA||'na'}">${oA?jl(oA):'Pending'}</span></div>
+  ov.innerHTML=`<div class="dc-body">
+    <div class="rob-row"><span class="rob-lbl">Overall risk of bias<span class="auto-tag${oRov?' manual':''}">${oRov?'MANUAL':'AUTO'}</span></span>
+      ${oRov?`<div class="rob-opts">${['low','high','unclear'].map(v=>`<button class="rob-btn ${oR===v?'sel-'+v:''}" onclick="setOverallOverride('rob','${v}')">${jl(v)}</button>`).join('')}</div>`:`<span class="rob-result ${oR||'na'}">${oR?jl(oR):'Pending'}</span>`}</div>
+    <label class="ov-toggle"><input type="checkbox" ${oRov?'checked':''} onchange="toggleOverallOverride('rob',this.checked)"> Manual override of overall Risk of bias</label>
+    <div class="ov-auto">${oRov
+      ?`Manual judgement: <strong>${oR?jl(oR):'Pending'}</strong> (automatic: ${oRauto?jl(oRauto):'Pending'})`
+      :`Automatic: <strong>${oRauto?jl(oRauto):'Pending'}</strong>`}</div>
+    <div class="divider"></div>
+    <div class="rob-row"><span class="rob-lbl">Overall applicability concerns<span class="auto-tag${oAov?' manual':''}">${oAov?'MANUAL':'AUTO'}</span></span>
+      ${oAov?`<div class="rob-opts">${['low','high','unclear'].map(v=>`<button class="rob-btn ${oA===v?'sel-'+v:''}" onclick="setOverallOverride('app','${v}')">${jl(v)}</button>`).join('')}</div>`:`<span class="rob-result ${oA||'na'}">${oA?jl(oA):'Pending'}</span>`}</div>
+    <label class="ov-toggle"><input type="checkbox" ${oAov?'checked':''} onchange="toggleOverallOverride('app',this.checked)"> Manual override of overall Applicability concerns</label>
+    <div class="ov-auto">${oAov
+      ?`Manual judgement: <strong>${oA?jl(oA):'Pending'}</strong> (automatic: ${oAauto?jl(oAauto):'Pending'})`
+      :`Automatic: <strong>${oAauto?jl(oAauto):'Pending'}</strong>`}</div>
     ${overallEstHtml}
     ${ratOn()?`<div class="sec-label" style="margin-top:12px">Rationale</div><textarea class="notes-area" placeholder="Rationale for the overall judgment..." oninput="setRationale(this.value)">${escapeHtml(study.rationale||'')}</textarea>`:''}</div>`;
   grid.appendChild(ov);
@@ -1043,24 +1098,19 @@ function deleteQuestion(domainId, qid){
 // ═══════════════════════════════════════════
 function getChartCols(){
   const c=[], a=DOMAINS.filter(d=>d.hasApplicability);
-  const maxEst = isQ3() ? Math.max(1, ...studies.map(s=>estN(s))) : 1;
-  if(maxEst>1){
-    DOMAINS.forEach(d=>{ for(let ei=0;ei<maxEst;ei++) c.push({d:d.id,t:'rob',ei,n:maxEst,label:d.name+' E'+(ei+1)}); });
-    for(let ei=0;ei<maxEst;ei++) c.push({t:'orob',ei,n:maxEst,label:'Overall E'+(ei+1)});
-    if(a.length){ a.forEach(d=>{ for(let ei=0;ei<maxEst;ei++) c.push({d:d.id,t:'app',ei,n:maxEst,label:d.name+' E'+(ei+1)}); }); for(let ei=0;ei<maxEst;ei++) c.push({t:'oapp',ei,n:maxEst,label:'Overall E'+(ei+1)}); }
-  } else {
-    DOMAINS.forEach(d=>c.push({d:d.id,t:'rob',label:d.name})); c.push({t:'orob',label:'Overall'});
-    if(a.length){ a.forEach(d=>c.push({d:d.id,t:'app',label:d.name})); c.push({t:'oapp',label:'Overall'}); }
-  }
+  // Official format: one column per domain (combined/worst result), one overall
+  DOMAINS.forEach(d=>c.push({d:d.id,t:'rob',label:d.name})); c.push({t:'orob',label:'Overall'});
+  if(a.length){ a.forEach(d=>c.push({d:d.id,t:'app',label:d.name})); c.push({t:'oapp',label:'Overall'}); }
   return c;
 }
 function colVal(s,c){
-  const cn=c.n||1, ei=c.ei||0, sn=estN(s);
-  if(c.t==='rob'){ if(cn>1){ return sn>1?s.rob[eK(c.d,ei,sn)]||null:(ei===0?s.rob[c.d]||null:null); } return s.rob[c.d]||null; }
-  if(c.t==='app'){ if(cn>1){ return sn>1?s.app[eK(c.d,ei,sn)]||null:(ei===0?s.app[c.d]||null:null); } return s.app[c.d]||null; }
-  if(c.t==='orob'){ if(cn>1){ return sn>1?overallEst(s,'rob',ei,sn):(ei===0?overall(s,'rob'):null); } return overall(s,'rob'); }
-  if(cn>1){ return sn>1?overallEst(s,'app',ei,sn):(ei===0?overall(s,'app'):null); } return overall(s,'app');
+  if(c.t==='rob') return s.rob[c.d]||null;
+  if(c.t==='app') return s.app[c.d]||null;
+  if(c.t==='orob') return overall(s,'rob');
+  return overall(s,'app');
 }
+// Check if study has multiple estimates (for showing estimate count column)
+function hasMultiEst(){ return studies.some(s=>estN(s)>1); }
 function dot(cx,cy,v,r){ const g=v==='low'?'+':v==='high'?'−':v==='unclear'?'!':''; return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${TL[v||'na']}"/>`+(g?`<text x="${cx}" y="${cy+r*.4}" text-anchor="middle" font-size="${r*1.3}" font-weight="bold" fill="${v==='unclear'?'#222':'#fff'}">${g}</text>`:''); }
 
 // ═══════════════════════════════════════════
@@ -1123,24 +1173,27 @@ function renderBarCharts(){
 function renderSummary(){
   const head = document.getElementById('summaryHead');
   const tbody = document.getElementById('summaryBody');
-  const maxEst = isQ3() ? Math.max(1, ...studies.map(s=>estN(s))) : 1;
+  const showEst = hasMultiEst();
 
+  // Official format: Study | Estimate | Per-domain combined RoB | Per-domain combined App | Overall | Rationale
   let headRow1 = `<th class="th-left" style="min-width:40px" rowspan="2">Ref</th><th class="th-left" style="min-width:150px" rowspan="2">Study</th><th rowspan="2">Year</th>`;
+  if(showEst) headRow1 += `<th rowspan="2">Est.</th>`;
   let headRow2 = '';
-  DOMAINS.forEach((d, di) => {
-    const nCols = (d.hasApplicability?2:1) * maxEst;
-    headRow1 += `<th colspan="${nCols}">D${di+1}: ${escapeHtml(d.name)}</th>`;
-    for(let ei=0;ei<maxEst;ei++){
-      headRow2 += `<th style="font-size:8.5px;color:var(--accent)">RoB${maxEst>1?' E'+(ei+1):''}</th>`;
-      if(d.hasApplicability) headRow2 += `<th style="font-size:8.5px;color:var(--accent)">App${maxEst>1?' E'+(ei+1):''}</th>`;
-    }
-  });
+  const appDoms = DOMAINS.filter(d=>d.hasApplicability);
+  headRow1 += `<th colspan="${DOMAINS.length}">Risk of Bias</th>`;
+  DOMAINS.forEach((d,di) => { headRow2 += `<th style="font-size:8.5px;color:var(--accent)">${escapeHtml(d.name)}</th>`; });
+  if(appDoms.length){
+    headRow1 += `<th colspan="${appDoms.length}">Applicability</th>`;
+    appDoms.forEach(d => { headRow2 += `<th style="font-size:8.5px;color:var(--accent)">${escapeHtml(d.name)}</th>`; });
+  }
+  headRow1 += `<th rowspan="2">Overall</th>`;
+  if(ratOn()) headRow1 += `<th rowspan="2">Rationale</th>`;
   head.innerHTML = `<tr>${headRow1}</tr><tr>${headRow2}</tr>`;
 
   document.getElementById('summaryCount').innerHTML =
     `<span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted)">${studies.length} article${studies.length!==1?'s':''}</span>`;
 
-  const colCount = 3 + DOMAINS.reduce((acc,d) => acc + (d.hasApplicability?2:1), 0) * maxEst;
+  const colCount = 3 + (showEst?1:0) + DOMAINS.length + appDoms.length + 1 + (ratOn()?1:0);
   if(!studies.length){
     tbody.innerHTML = `<tr><td colspan="${colCount}" style="text-align:center;padding:30px;color:var(--text-muted);font-size:12px;">No articles. Add or import articles to see the table.</td></tr>`;
     return;
@@ -1156,20 +1209,20 @@ function renderSummary(){
   studies.forEach(s => {
     const tr = document.createElement('tr');
     const sn = estN(s);
+    // Check if any domain has manual override
+    const domOv = d => { if(sn>1){ for(let ei=0;ei<sn;ei++) if(isOv(s,ovKey(d.id,ei,sn))) return true; } return isOv(s,d.id); };
     let cells = `<td class="td-ref">${escapeHtml(s.ref)||'—'}</td>
       <td class="td-study" onclick="goToStudy(${s.id})" title="Go to evaluation">${escapeHtml(dispName(s))}</td>
       <td class="td-year">${escapeHtml(s.year)}</td>`;
-    DOMAINS.forEach(d => {
-      for(let ei=0;ei<maxEst;ei++){
-        if(sn>1){
-          if(ei<sn){ cells += c(s.rob[eK(d.id,ei,sn)]); if(d.hasApplicability) cells += c(s.app[eK(d.id,ei,sn)]); }
-          else { cells += c(null); if(d.hasApplicability) cells += c(null); }
-        } else {
-          if(ei===0){ cells += c(s.rob[d.id], isOv(s,d.id)); if(d.hasApplicability) cells += c(s.app[d.id]); }
-          else { cells += c(null); if(d.hasApplicability) cells += c(null); }
-        }
-      }
-    });
+    if(showEst) cells += `<td style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px">${sn}</td>`;
+    // Combined ROB per domain
+    DOMAINS.forEach(d => { cells += c(s.rob[d.id], domOv(d)); });
+    // Combined App per domain
+    appDoms.forEach(d => { cells += c(s.app[d.id]); });
+    // Overall
+    const oR = overall(s,'rob'), oROv = isOv(s,'__orob');
+    cells += c(oR, oROv);
+    if(ratOn()) cells += `<td style="text-align:left;font-size:11px;max-width:200px;white-space:normal">${escapeHtml(s.rationale||'')}</td>`;
     tr.innerHTML = cells;
     tbody.appendChild(tr);
   });
@@ -1573,7 +1626,7 @@ function saveStudyModal(){
 // d_N_rob is the final judgment (Low/High/Unclear, II in QUADAS-3); d_N_rob_override says whether it was set manually (Yes/No).
 function csvCols(){
   const q3=isQ3(), cu=fw()==='Custom';
-  const maxEst = q3 ? Math.max(1, ...studies.map(s=>estN(s))) : 1;
+  const maxEst = (q3||cu) ? Math.max(1, ...studies.map(s=>estN(s))) : 1;
   const c=[['ref',s=>s.ref],['authors',s=>s.authors],['title',s=>s.title],['doi',s=>s.doi],['year',s=>s.year],['condition',s=>s.condition],['index_test',s=>s.indexTest]];
   if(maxEst>1) c.push(['estimate_count',s=>estN(s)]);
   DOMAINS.forEach((d,i)=>{ const dn='d_'+(i+1);
@@ -1583,14 +1636,16 @@ function csvCols(){
       for(let ei=0;ei<maxEst;ei++){
         d.questions.forEach((q,j)=>c.push([dn+'_q'+(j+1)+'_e'+(ei+1),s=>{ const sn=estN(s); if(ei>=sn) return ''; const o=getScale().find(x=>x.k===s.answers[eK(q.id,ei,sn)]); return o?o.l:''; }]));
       }
+      // Per-estimate ROB and per-estimate override columns
       for(let ei=0;ei<maxEst;ei++){
         c.push([dn+'_rob_e'+(ei+1),s=>{ const sn=estN(s); if(ei>=sn) return ''; const v=s.rob[eK(d.id,ei,sn)]; return v?jl(v):''; }]);
+        c.push([dn+'_rob_e'+(ei+1)+'_override',s=>{ const sn=estN(s); if(ei>=sn) return ''; return isOv(s,ovKey(d.id,ei,sn))?'Yes':'No'; }]);
       }
     } else {
       d.questions.forEach((q,j)=>c.push([dn+'_q'+(j+1),s=>{ const o=getScale().find(x=>x.k===s.answers[q.id]); return o?o.l:''; }]));
       c.push([dn+'_rob',s=>{ const v=s.rob[d.id]; return v?jl(v):''; }]);
+      c.push([dn+'_rob_override',s=>isOv(s,d.id)?'Yes':'No']);
     }
-    c.push([dn+'_rob_override',s=>isOv(s,d.id)?'Yes':'No']);
     if(q3) c.push([dn+'_rob_rationale',s=>s.notes[d.id]]);
     if(d.hasApplicability){
       if(maxEst>1){ for(let ei=0;ei<maxEst;ei++){ c.push([dn+'_app_e'+(ei+1),s=>{ const sn=estN(s); if(ei>=sn) return ''; return s.app[eK(d.id,ei,sn)]||''; }]); } }
@@ -1598,6 +1653,11 @@ function csvCols(){
     }
     if(q3){ if(d.hasApplicability) c.push([dn+'_app_rationale',s=>(s.info||{})[d.id+'_app']]); }
     else c.push([dn+'_notes',s=>s.notes[d.id]]); });
+  // Overall override columns
+  c.push(['overall_rob',s=>{ const v=overall(s,'rob'); return v?jl(v):''; }]);
+  c.push(['overall_rob_override',s=>isOv(s,'__orob')?'Yes':'No']);
+  c.push(['overall_app',s=>{ const v=overall(s,'app'); return v?jl(v):''; }]);
+  c.push(['overall_app_override',s=>isOv(s,'__oapp')?'Yes':'No']);
   if(ratOn()) c.push(['rationale',s=>s.rationale]);
   return c;
 }
@@ -1607,7 +1667,13 @@ function getTemplateCSV(){ return csvCols().map(x=>x[0]).join(','); }
 // Manual overrides that have no written justification (shown as a warning when exporting)
 function undocumentedOverrides(){
   const out=[];
-  studies.forEach(s=>DOMAINS.forEach((d,i)=>{ if(isOv(s,d.id)&&!(s.notes[d.id]||'').trim()) out.push(studyLabel(s)+' (D'+(i+1)+')'); }));
+  studies.forEach(s=>{
+    const sn=estN(s);
+    DOMAINS.forEach((d,i)=>{
+      if(sn>1){ for(let ei=0;ei<sn;ei++){ if(isOv(s,ovKey(d.id,ei,sn))&&!(s.notes[d.id]||'').trim()) out.push(studyLabel(s)+' (D'+(i+1)+' E'+(ei+1)+')'); } }
+      else { if(isOv(s,d.id)&&!(s.notes[d.id]||'').trim()) out.push(studyLabel(s)+' (D'+(i+1)+')'); }
+    });
+  });
   return out;
 }
 function warnOverrides(){
@@ -1644,32 +1710,28 @@ function exportExcel(){
   const wb = XLSX.utils.book_new();
   warnOverrides();
   const lbl = v => v==='low'?'Low risk':v==='high'?'High risk':v==='unclear'?(isQ3()?'Insufficient information (II)':'Unclear'):'Not evaluated';
-  const rl = (s,d) => lbl(s.rob[d.id]) + (isOv(s,d.id) ? ' (manual)' : '');
+  const domOv = (s,d) => { const sn=estN(s); if(sn>1){ for(let ei=0;ei<sn;ei++) if(isOv(s,ovKey(d.id,ei,sn))) return true; } return isOv(s,d.id); };
+  const rl = (s,d) => lbl(s.rob[d.id]) + (domOv(s,d) ? ' (manual)' : '');
   const qLbl = v => { const o=getScale().find(x=>x.k===v); return o?o.l:'Not answered'; };
 
-  const maxEst = isQ3() ? Math.max(1,...studies.map(s=>estN(s))) : 1;
+  const showEst = hasMultiEst();
   const sumHeader = ['Ref','Title','Authors','DOI','Year'];
-  if(maxEst>1) sumHeader.push('Estimates');
-  DOMAINS.forEach((d,di) => {
-    if(maxEst>1){ for(let ei=0;ei<maxEst;ei++){ sumHeader.push(`D${di+1} RoB E${ei+1}`); if(d.hasApplicability) sumHeader.push(`D${di+1} App E${ei+1}`); } }
-    else { sumHeader.push(`D${di+1} RoB`); if(d.hasApplicability) sumHeader.push(`D${di+1} Appl.`); }
-  });
-  sumHeader.push('% Complete');
+  if(showEst) sumHeader.push('Estimates');
+  DOMAINS.forEach((d,di) => { sumHeader.push(`D${di+1} RoB`); if(d.hasApplicability) sumHeader.push(`D${di+1} Appl.`); });
+  sumHeader.push('Overall RoB','% Complete');
   const aq = allQuestions();
   const sumRows = [sumHeader, ...studies.map(s => {
     const sn=estN(s); let ans=0; if(sn>1){ for(let ei=0;ei<sn;ei++) aq.forEach(q=>{ if(s.answers[eK(q.id,ei,sn)]!=null) ans++; }); } else { ans=aq.filter(q=>s.answers[q.id]!=null).length; }
     const pct = (aq.length*sn) ? Math.round(ans/(aq.length*sn)*100)+'%' : '0%';
     const row = [s.ref||'', s.title, s.authors||'', s.doi||'', s.year];
-    if(maxEst>1) row.push(sn);
-    DOMAINS.forEach(d => {
-      if(maxEst>1){ for(let ei=0;ei<maxEst;ei++){ if(sn>1&&ei<sn){ row.push(lbl(s.rob[eK(d.id,ei,sn)])); if(d.hasApplicability) row.push(lbl(s.app[eK(d.id,ei,sn)])); } else if(sn===1&&ei===0){ row.push(rl(s,d)); if(d.hasApplicability) row.push(lbl(s.app[d.id])); } else { row.push(''); if(d.hasApplicability) row.push(''); } } }
-      else { row.push(rl(s,d)); if(d.hasApplicability) row.push(lbl(s.app[d.id])); }
-    });
+    if(showEst) row.push(sn);
+    DOMAINS.forEach(d => { row.push(rl(s,d)); if(d.hasApplicability) row.push(lbl(s.app[d.id])); });
+    const oR=overall(s,'rob'); row.push(lbl(oR)+(isOv(s,'__orob')?' (manual)':''));
     row.push(pct);
     return row;
   })];
   const ws1 = XLSX.utils.aoa_to_sheet(sumRows);
-  ws1['!cols'] = [{wch:8},{wch:26},{wch:20},{wch:16},{wch:6},...Array(DOMAINS.reduce((a,d)=>a+(d.hasApplicability?2:1),0)).fill({wch:14}),{wch:12}];
+  ws1['!cols'] = [{wch:8},{wch:26},{wch:20},{wch:16},{wch:6},...Array(DOMAINS.reduce((a,d)=>a+(d.hasApplicability?2:1),0)+1).fill({wch:14}),{wch:12}];
   XLSX.utils.book_append_sheet(wb, ws1, 'Summary');
 
   const detHeader = ['Ref','Title','Authors','DOI','Year', ...aq.map(qCode)];
@@ -1897,7 +1959,7 @@ function parseStudiesCSVWith(text, domainsList, startId, scale, fwk){
   const yes=x=>['yes','y','true','1','si','sí'].includes((x||'').toLowerCase());
   // Detect max estimates in CSV headers
   let csvMaxEst=1;
-  if(q3p){ for(let e=2;e<=10;e++) if(header.some(h=>h.endsWith('_e'+e))) csvMaxEst=e; }
+  if(q3p||fwn==='Custom'){ for(let e=2;e<=10;e++) if(header.some(h=>h.endsWith('_e'+e))) csvMaxEst=e; }
   let id=startId; const out=[];
   for(let r=1;r<lines.length;r++){
     const v=lines[r]; if(v.every(x=>!x.trim())) continue;
@@ -1936,13 +1998,27 @@ function parseStudiesCSVWith(text, domainsList, startId, scale, fwk){
       (d.prompts||[]).forEach((p,k)=>{ const t=get(v,fi(dn+'_dbox'+(k+1),dn+'_info'+(k+1))); if(t) s.info[d.id+'_p'+k]=t; });
       const fr=get(v,fi(dn+'_dbox',dn+'_info')); if(fr) s.info[d.id+'_free']=fr;
       const an=get(v,fi(dn+'_app_rationale',dn+'_app_notes')); if(an) s.info[d.id+'_app']=an;
-      // Risk of bias override (applies to combined)
+      // Risk of bias overrides: per-estimate and legacy domain-level
+      if(csvMaxEst>1&&ec>1){
+        for(let ei=0;ei<ec;ei++){
+          if(yes(get(v,fi(dn+'_rob_e'+(ei+1)+'_override')))){
+            const rv=normalizeRoB(get(v,fi(dn+'_rob_e'+(ei+1))));
+            s.override[eK(d.id,ei,ec)]=rv||'';
+          }
+        }
+      }
+      // Legacy domain-level override (single estimate or old format)
       const robRaw=get(v,fi(dn+'_rob')), robJ=normalizeRoB(robRaw);
-      if(yes(get(v,fi(dn+'_rob_override')))) s.override[d.id]=robJ||'';
+      if(yes(get(v,fi(dn+'_rob_override')))){ if(ec<=1) s.override[d.id]=robJ||''; }
       let nt;
       if(q3p){ const ir=fi(dn+'_rob_rationale'); if(ir>=0) nt=get(v,ir); else { nt=get(v,fi(dn+'_notes')); if(!nt&&robRaw&&!robJ) nt=robRaw; } }
       else nt=get(v,fi(dn+'_notes','notes_'+d.id));
       if(nt) s.notes[d.id]=nt; });
+    // Overall overrides
+    const oRobRaw=normalizeRoB(get(v,fi('overall_rob')));
+    if(yes(get(v,fi('overall_rob_override')))) s.override['__orob']=oRobRaw||'';
+    const oAppRaw=normalizeRoB(get(v,fi('overall_app')));
+    if(yes(get(v,fi('overall_app_override')))) s.override['__oapp']=oAppRaw||'';
     out.push(s);
   }
   if(!out.length) throw new Error('No valid data rows found.');
@@ -2015,29 +2091,34 @@ function confirmImport(){
 // ═══════════════════════════════════════════
 function buildTrafficLightSVG(forExport){
   const q3=isQ3(), cols=getChartCols(), F='600 12px Arial', pad=8, cw=34, secH=24, nr=cols.filter(c=>c.t==='rob'||c.t==='orob').length, sr=ratOn()&&showRat, RW=sr?250:0;
+  const showEst=hasMultiEst(), estColW=showEst?36:0;
   const labs=studies.map(studyLabel);
   const nameW=Math.min(320,Math.ceil(Math.max(60,...labs.map(l=>tw(l,F))))+18);
-  const lh=Math.min(150,Math.ceil(Math.max(...cols.map(c=>tw(c.label,'11px Arial'))))+14);
+  const lh=Math.min(150,Math.ceil(Math.max(...cols.map(c=>tw(c.label,'11px Arial')),showEst?tw('Estimate*','11px Arial'):0))+14);
   const rat=studies.map(s=>sr?wrapTxt(s.rationale,'11px Arial',RW-14):[]);
   const rhs=studies.map((s,i)=>Math.max(30,rat[i].length*14+12));
-  const x0=pad+nameW, top=pad+secH+lh, bot=top+rhs.reduce((a,b)=>a+b,0), xr=x0+cols.length*cw;
+  const x0=pad+nameW+estColW, top=pad+secH+lh, bot=top+rhs.reduce((a,b)=>a+b,0), xr=x0+cols.length*cw;
   const legItems=[['low','Low risk'],['unclear',q3?'Insufficient information (II)':'Unclear'],['high','High risk'],[null,'Not evaluated']].filter(x=>!forExport||x[0]);
-  const legW=pad+8+legItems.reduce((a,[v,l])=>a+23+tw(l,'11px Arial')+24,0);
+  if(studies.some(s=>DOMAINS.some(d=>{const sn=estN(s);if(sn>1){for(let ei=0;ei<sn;ei++)if(isOv(s,ovKey(d.id,ei,sn)))return true;}return isOv(s,d.id);})||isOv(s,'__orob')||isOv(s,'__oapp'))) legItems.push([null,'* Manual override']);
+  const legW=pad+8+legItems.reduce((a,x)=>a+23+tw(x[1],'11px Arial')+24,0);
   const legH=40, W=Math.ceil(Math.max(xr+RW+pad,legW)), H=bot+legH+pad;
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`;
   [['Risk of bias',0,nr],['Applicability concerns',nr,cols.length-nr]].forEach(([t,a,n])=>{ if(n<1) return; s+=`<text x="${x0+(a+n/2)*cw}" y="${pad+15}" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">${t}</text><line x1="${x0+a*cw+3}" x2="${x0+(a+n)*cw-3}" y1="${pad+secH-3}" y2="${pad+secH-3}" stroke="#222"/>`; });
   s+=`<text x="${pad}" y="${top-8}" font-size="12" font-weight="bold" fill="#222">Study</text>`;
+  if(showEst) s+=`<text transform="translate(${pad+nameW+estColW/2+4},${top-6}) rotate(-90)" font-size="10" fill="#333">Estimate*</text>`;
   if(sr) s+=`<text x="${xr+8}" y="${top-8}" font-size="12" font-weight="bold" fill="#222">Rationale</text>`;
   cols.forEach((c,i)=>{ s+=`<text transform="translate(${x0+i*cw+cw/2+4},${top-6}) rotate(-90)" font-size="11" fill="#333"${c.t[0]==='o'?' font-weight="bold"':''}>${escXml(fit(c.label,'11px Arial',lh-10))}</text>`; });
+  if(showEst){ const ex=pad+nameW; s+=`<line x1="${ex}" x2="${ex}" y1="${top}" y2="${bot}" stroke="#d0d5db"/>`; }
   for(let i=0;i<=cols.length;i++){ const x=x0+i*cw, sec=i===nr&&cols.length>nr; s+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="${sec?'#555':'#d0d5db'}" stroke-width="${sec?1.5:1}"/>`; }
   let y=top;
-  studies.forEach((st,r)=>{ const rh=rhs[r];
+  studies.forEach((st,r)=>{ const rh=rhs[r], sn=estN(st);
     s+=`<line x1="${pad}" x2="${W-pad}" y1="${y}" y2="${y}" stroke="#d0d5db"/><text x="${pad}" y="${y+rh/2+4}" font-size="12" font-weight="600" fill="#222">${escXml(fit(labs[r],F,nameW-14))}</text>`;
-    cols.forEach((c,i)=>{ s+=dot(x0+i*cw+cw/2,y+rh/2,colVal(st,c),12); });
+    if(showEst) s+=`<text x="${pad+nameW+estColW/2}" y="${y+rh/2+4}" text-anchor="middle" font-size="11" fill="#555">${sn}</text>`;
+    cols.forEach((c,i)=>{ const cv=colVal(st,c); const isMan=(c.t==='rob'&&(isOv(st,c.d)||(sn>1&&Array.from({length:sn},(_,ei)=>isOv(st,ovKey(c.d,ei,sn))).some(Boolean))))||(c.t==='orob'&&isOv(st,'__orob'))||(c.t==='oapp'&&isOv(st,'__oapp')); s+=dot(x0+i*cw+cw/2,y+rh/2,cv,12); if(isMan) s+=`<text x="${x0+i*cw+cw/2+10}" y="${y+rh/2-6}" font-size="9" fill="#666">*</text>`; });
     rat[r].forEach((l,k)=>{ s+=`<text x="${xr+8}" y="${y+16+k*14}" font-size="11" fill="#333">${escXml(l)}</text>`; });
     y+=rh; });
   s+=`<line x1="${pad}" x2="${W-pad}" y1="${bot}" y2="${bot}" stroke="#d0d5db"/>`;
-  let lx=pad+8; legItems.forEach(([v,l])=>{ s+=dot(lx+9,bot+22,v,9)+`<text x="${lx+23}" y="${bot+26}" font-size="11" fill="#333">${l}</text>`; lx+=23+tw(l,'11px Arial')+24; });
+  let lx=pad+8; legItems.forEach(([v,l])=>{ if(v===null&&l==='* Manual override'){ s+=`<text x="${lx+4}" y="${bot+26}" font-size="11" fill="#666"><tspan font-weight="bold">*</tspan> ${escXml(l.slice(2))}</text>`; lx+=tw(l,'11px Arial')+24; } else { s+=dot(lx+9,bot+22,v,9)+`<text x="${lx+23}" y="${bot+26}" font-size="11" fill="#333">${l}</text>`; lx+=23+tw(l,'11px Arial')+24; } });
   return s+'</svg>';
 }
 
@@ -2264,12 +2345,14 @@ function renderCsvGuide(){
   const tbl=rows=>`<table class="guide-table"><thead><tr><th>Label</th><th>Description</th><th>Example</th></tr></thead><tbody>${rows.map(r=>`<tr><td><code>${r[0]}</code></td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2]||'')}</td></tr>`).join('')}</tbody></table>`;
   const robRows=(n,i,fwk)=>[[n+'_rob',`Risk of bias judgment of domain ${i+1}. Exported for reference; when importing it is only used if ${n}_rob_override is Yes`,fwk==='q3'?'Low/High/II':'Low/High/Unclear'],
     [n+'_rob_override',`Yes if the risk of bias of domain ${i+1} was set by manual override, No if it was calculated automatically`,'Yes/No']];
+  const overallRows=[['overall_rob','Overall risk of bias judgment (combined from all domains)','Low/High/Unclear'],['overall_rob_override','Yes if the overall risk of bias was set by manual override','Yes/No'],['overall_app','Overall applicability concerns (combined from applicable domains)','Low/High/Unclear'],['overall_app_override','Yes if the overall applicability was set by manual override','Yes/No']];
   const q2=[...base];
   defaultDomains().forEach((d,i)=>{ const n='d_'+(i+1);
     d.questions.forEach((q,j)=>q2.push([n+'_q'+(j+1),`Question ${j+1} of domain ${i+1}: ${q.text}`,'Yes/No/Unclear']));
     q2.push(...robRows(n,i,'q2'));
     if(d.hasApplicability) q2.push([n+'_app',`Applicability concerns, domain ${i+1} (${d.name})`,'High/Low/Unclear']);
     q2.push([n+'_notes',`Notes / justification of domain ${i+1} (optional; required when the risk of bias is overridden)`,'']); });
+  q2.push(...overallRows);
   const q3=[...base];
   defaultDomainsQ3().forEach((d,i)=>{ const n='d_'+(i+1);
     (d.prompts||[]).forEach((p,k)=>q3.push([n+'_dbox'+(k+1),p+' (optional)','']));
@@ -2277,10 +2360,12 @@ function renderCsvGuide(){
     q3.push(...robRows(n,i,'q3'));
     q3.push([n+'_rob_rationale',`Rationale for judgement of ${lc(d.riskLabel)} (required when the risk of bias is overridden)`,'']);
     if(d.hasApplicability){ q3.push([n+'_app',d.appLabel,'Low/High/II']); q3.push([n+'_app_rationale',`Rationale for judgement of ${lc(d.appLabel)} (optional)`,'']); } });
+  q3.push(...overallRows);
   q3.push(['rationale','Overall rationale for the study (optional), shown in the Rationale column of the traffic light plot','']);
   const cu=[...base,['d_1_dbox','Description box: free-text information about domain 1 (optional)',''],['d_1_q1','Question 1 of domain 1','One of the answer options defined in the review (e.g. Yes/No/Unclear)'],['d_1_q2','Question 2 of domain 1 (one column per question)',''],...robRows('d_1',0,'cu'),['d_1_app','Applicability concerns, domain 1','High/Low/Unclear'],['d_1_notes','Notes / justification of domain 1 (optional; required when the risk of bias is overridden)',''],['d_2_dbox, d_2_q1, ...','The same group of columns is repeated for every domain, in this order. The downloaded template always matches the review exactly.','']];
+  cu.push(...overallRows);
   cu.push(['rationale','Overall rationale for the study (optional). Present only when "Enable overall rationale" is turned on in the review','']);
-  el.innerHTML=`<h3>CSV fields</h3><p>Columns appear in the same order as in the form and in the downloaded template. Risk of bias is calculated automatically from the answers; the <code>_rob</code> column records the final judgment and <code>_rob_override</code> records whether it was set manually. Optional fields can be left empty. Files made with earlier versions (<code>_info</code> columns, QUADAS-2 files with three Flow and Timing questions, QUADAS-3 justifications in <code>_rob</code>) can still be imported.</p>
+  el.innerHTML=`<h3>CSV fields</h3><p>Columns appear in the same order as in the form and in the downloaded template. Risk of bias is calculated automatically from the answers; the <code>_rob</code> column records the final judgment and <code>_rob_override</code> (or <code>_rob_eX_override</code> per estimate) records whether it was set manually. Overall judgments can also be overridden with <code>overall_rob_override</code> and <code>overall_app_override</code>. Optional fields can be left empty. Files made with earlier versions can still be imported.</p>
     <details><summary><strong>QUADAS-2</strong></summary>${tbl(q2)}</details>
     <details><summary><strong>QUADAS-3</strong></summary>${tbl(q3)}</details>
     <details><summary><strong>Custom</strong></summary>${tbl(cu)}</details>`;
