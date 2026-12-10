@@ -48,7 +48,7 @@ Open **https://proyecto-quadas.vercel.app/** — nothing to install, no account 
 ### Run it locally
 
 ```bash
-git clone https://github.com/HectorSebastianJ/SISTEMA-QUADAS.git
+git clone https://github.com/rob-suite/quadas-system.git
 cd SISTEMA-QUADAS
 ```
 
